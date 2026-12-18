@@ -1,0 +1,64 @@
+/* 116 分科分發採計變更提醒（/fenfa/change/）。色票、字型由 site.css／theme.css 提供，這裡只放版面。 */
+.cg-head{padding-block:clamp(24px,4vw,40px) 8px;}
+.cg-head h1{font-size:clamp(26px,4.4vw,38px); margin-bottom:10px;}
+.cg-lead{color:var(--ink-2); max-width:44em; margin:0 0 14px;}
+.cg-find{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:0 0 18px; padding:0; list-style:none;}
+.cg-find li{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:14.5px; color:var(--ink-2);}
+.cg-find b{display:block; font-family:var(--head); font-size:22px; color:var(--ink); margin-bottom:4px;}
+.cg-counts{display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:0 0 16px;}
+.cg-c{display:flex; align-items:baseline; gap:6px; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:14px; color:var(--ink-2);}
+.cg-c b{font-size:17px; color:var(--ink); font-variant-numeric:tabular-nums;}
+.cg-filters{display:grid; grid-template-columns:2fr 1fr 1fr; gap:10px; margin-bottom:8px;}
+.cg-filters label{display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--ink-2);}
+.cg-filters input,.cg-filters select{font:inherit; font-size:16px; padding:9px 10px; min-height:44px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); min-width:0;}
+.cg-sum{font-size:13px; color:var(--muted); margin:6px 0 10px;}
+.cg-list{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px;}
+.cg-card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:8px;}
+.cg-card header{position:relative; padding-right:84px;}
+.cg-school{font-size:13px; color:var(--muted);}
+.cg-card h3{font-size:18px; margin:2px 0 0;}
+.cg-tag{position:absolute; top:0; right:0; font-size:13px; font-weight:700; padding:3px 10px; border-radius:6px; background:var(--surface-2); color:var(--ink-2);}
+.lv-low .cg-tag{background:#fff1a8; color:#5c4a00;}
+.lv-mid .cg-tag{background:#fff8d6; color:#5c4a00;}
+.cg-w{margin:0; display:grid; gap:4px; font-size:14px;}
+.cg-w div{display:flex; gap:8px;}
+.cg-w dt{color:var(--muted); flex:none; width:5.5em;}
+.cg-w dd{margin:0; color:var(--ink);}
+.cg-tip,.cg-swing,.cg-q{margin:0; font-size:14px; color:var(--ink-2);}
+.cg-swing b{color:var(--ink); font-variant-numeric:tabular-nums;}
+.cg-trend{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; list-style:none; padding:10px 0 0; margin:4px 0 0; border-top:1px dashed var(--line);}
+.cg-trend li{display:flex; flex-direction:column; font-variant-numeric:tabular-nums;}
+.cg-yr{font-size:12px; color:var(--muted);}
+.cg-trend b{font-size:16px; color:var(--ink);}
+.cg-trend small{font-size:12px; color:var(--muted);}
+.cg-more{display:block; margin:18px auto 0; font:inherit; font-size:15px; font-weight:600; padding:10px 22px; min-height:44px; border-radius:10px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer;}
+.cg-src{font-size:13px; color:var(--muted); margin-top:24px;}
+@media (max-width:640px){ .cg-filters{grid-template-columns:1fr;} }
+
+/* 每倍率折線圖：進入畫面時畫線（stroke-dashoffset）、點依序出現、116 色塊由中間長出 */
+.cg-fig{margin:2px 0 0;}
+.cg-fig svg{display:block; width:100%; height:auto; overflow:visible;}
+.cg-fig figcaption{font-size:12px; color:var(--muted); margin-top:2px;}
+.cg-grid{stroke:var(--line); stroke-width:1;}
+.cg-ax{font-size:10.5px; fill:var(--muted); font-variant-numeric:tabular-nums;}
+.cg-ax6{font-weight:700; fill:var(--ink-2);}
+.cg-line{fill:none; stroke:var(--accent); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round;}
+.cg-dot{fill:var(--surface); stroke:var(--accent); stroke-width:2.5;}
+.cg-link{stroke:var(--muted); stroke-width:1.2; stroke-dasharray:3 3;}
+.cg-band{fill:#e6ecf5;}
+.cg-band.lv-mid{fill:#fff3b8;}
+.cg-band.lv-low{fill:#ffe57a;}
+.cg-band{transform-box:fill-box; transform-origin:center;}
+.cg-fig.wait .cg-line{stroke-dasharray:var(--len); stroke-dashoffset:var(--len);}
+.cg-fig.wait .cg-dot,.cg-fig.wait .cg-link{opacity:0;}
+.cg-fig.wait .cg-band{transform:scaleY(0);}
+.cg-fig.go .cg-line{stroke-dasharray:var(--len); stroke-dashoffset:0; transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1);}
+.cg-fig.go .cg-dot{opacity:1; transition:opacity .25s ease calc(var(--i) * .38s);}
+.cg-fig.go .cg-link{opacity:1; transition:opacity .3s ease .9s;}
+.cg-fig.go .cg-band{transform:scaleY(1); transition:transform .5s cubic-bezier(.2,.8,.3,1.2) 1s;}
+@media (prefers-reduced-motion:reduce){ .cg-fig *{transition:none !important;} }
+.cg-mode{display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 4px;}
+.cg-mode button{font:inherit; font-size:15px; min-height:44px; padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink-2); cursor:pointer;}
+.cg-mode button[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff;}
+.cg-c small{display:block; font-size:12px; color:var(--ink-2);}
+.cg-band.cg-band-b{fill:#dbe7f7;}

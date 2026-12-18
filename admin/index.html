@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#f5f7fb">
+<title>站長開關</title>
+<style>
+/* 2026-12-06 改版：上方總覽＋分頁，手機優先；色票沿用全站 theme.css（淺色、藍色原子筆主色） */
+:root{--bg:#f5f7fb;--card:#fff;--card-2:#ebeff8;--ink:#1d2742;--ink-2:#4b5473;--muted:#5f6680;--line:#d9dfec;
+  --acc:#2f55c8;--acc-soft:#e8eefc;--go:#1f7a4d;--go-soft:#e3f3ea;--stop:#b42318;--stop-soft:#fdecea;--warn:#c96a00;--warn-soft:#fff4c2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-feature-settings:"tnum" 1}
+main{max-width:960px;margin:0 auto;padding:16px 14px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+h1{font-size:21px;margin:0}
+h2{font-size:17px;margin:0 0 4px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{flex:1}
+.top .fine{flex-basis:100%}
+.card{min-width:0;background:var(--card);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(29,39,66,.06)}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;min-height:44px}
+button:active{transform:scale(.98)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc);margin-top:12px;font-weight:600}
+button.sm{padding:5px 12px;font-size:13px;min-height:34px}
+@media (pointer:coarse){button.sm,.chips button{min-height:44px}}
+button.warn{color:var(--stop);border-color:#f1c4bf}
+button.ghost{background:transparent}
+a{color:var(--acc)}
+.fine{font-size:13px;color:var(--muted);margin:0}
+.msg{min-height:1.5em;margin:10px 0 0;font-size:14px;color:var(--muted)} .msg.bad{color:var(--stop)}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap} .row>button{flex:1}
+[hidden]{display:none!important}
+
+/* 總覽 */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:720px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 手機：數字卡縮成三欄、拿掉說明小字，讓分頁和「產生邀請碼」出現在第一個畫面（2026-12-08） */
+@media (max-width:719px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{padding:10px}.tile .v{font-size:20px}.tile .s{display:none}}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card);border:0;border-radius:14px;padding:14px;box-shadow:0 1px 2px rgba(29,39,66,.06)}
+.tile .k{font-size:13px;color:var(--muted)}
+.tile .v{font-size:24px;font-weight:800;line-height:1.25}
+.tile .s{font-size:13px;color:var(--ink-2)}
+.tile.on .v{color:var(--go)} .tile.off .v{color:var(--stop)} .tile.alert{background:var(--warn-soft)} .tile.alert .v{color:var(--warn)}
+
+/* 分頁 */
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:transparent;color:var(--ink-2);border-radius:99px;padding:8px 13px;font-weight:600}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.tabs .badge{display:inline-block;min-width:18px;margin-left:4px;padding:0 5px;border-radius:99px;background:var(--warn);color:#fff;font-size:13px;line-height:18px;text-align:center}
+.pane{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+
+/* 面試開關 */
+.state{font-size:34px;font-weight:800;line-height:1.2}
+.state.on{color:var(--go)} .state.off{color:var(--stop)}
+.big{display:block;width:100%;margin-top:14px;padding:16px;font-size:18px;font-weight:700;color:#fff;border:0}
+.big.danger{background:var(--stop)} .big.go{background:var(--go)} .big:disabled{opacity:.45;cursor:not-allowed}
+.sw{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.sw:first-of-type{border-top:0}
+.sw>div{flex:1;min-width:0}
+.sw>button{flex:none}
+
+/* 表單與表格 */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.grid label{font-weight:500;font-size:13px;color:var(--muted);margin-bottom:3px}
+.span2{grid-column:span 2}
+@media (max-width:420px){.span2{grid-column:auto}}
+.tbl{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td.num{font-variant-numeric:tabular-nums}
+td.act{text-align:right}
+td.act button+button{margin-left:6px}
+/* 手機：表格每一列變成一張小卡，欄名放在左邊 */
+@media (max-width:640px){
+  table.cards thead{display:none}
+  table.cards tr{display:block;border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin-bottom:10px;background:var(--card)}
+  table.cards td{display:flex;justify-content:space-between;gap:12px;border:0;padding:5px 0;white-space:normal;text-align:right;word-break:break-all}
+  table.cards td::before{content:attr(data-l);color:var(--muted);font-size:13px;text-align:left;flex:none}
+  table.cards td.act{justify-content:flex-end}
+  table.cards td.act::before{content:none}
+  table.cards td[colspan]{justify-content:center}
+}
+.newcode{margin-top:12px;padding:14px;border-radius:12px;background:var(--acc-soft);font-size:15px}
+.newcode b{font:700 26px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;display:block;margin:2px 0 8px}
+.newcode .row{margin-top:0}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:600;background:var(--card-2);color:var(--muted)}
+.tag.ok{background:var(--go-soft);color:var(--go)} .tag.no{background:var(--stop-soft);color:var(--stop)}
+.search{margin-top:10px}
+
+/* 回報 */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{border-radius:99px;padding:4px 12px;min-height:34px;font-size:13px}
+.chips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.rp-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.rp-item.done{opacity:.6}
+.rp-h{font-weight:700}
+.rp-t{white-space:pre-wrap;margin:6px 0;word-break:break-word}
+.rp-item .row{margin-top:8px}
+.rp-item .row>*{flex:none}
+
+/* 花費 */
+.sums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+@media (min-width:720px){.sums{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sums div{background:var(--card-2);border-radius:12px;padding:10px 12px}
+.sums b{display:block;font-size:19px}
+.sums span{font-size:13px;color:var(--muted)}
+.chart{display:flex;align-items:flex-end;gap:3px;height:130px;margin-top:14px;padding-bottom:18px;position:relative;border-bottom:1px solid var(--line)}
+.chart i{flex:1;min-width:0;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.chart i.zero{background:var(--line)}
+.chart i.today{background:var(--warn)}
+.chart .lab{position:absolute;bottom:0;font-size:12px;color:var(--muted)}
+
+dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;margin:0;font-size:14px}
+dt{color:var(--muted)} dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<meta name="robots" content="noindex,nofollow"></head>
+<body>
+<main>
+  <div class="top">
+    <h1>站長開關</h1>
+    <button id="refresh" type="button" class="sm ghost" hidden>重新整理</button>
+    <button id="logout" type="button" class="sm ghost" hidden>登出</button>
+    <p class="fine" id="updated"></p>
+  </div>
+
+  <section class="card" id="login">
+    <form id="loginForm" autocomplete="off">
+      <label for="pw">管理密碼</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <button class="pri" type="submit">登入</button>
+      <p class="msg" id="lmsg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="panel" hidden class="pane">
+    <!-- 總覽：一眼看完最常看的數字，點了會跳到對應分頁 -->
+    <div class="tiles" id="tiles">
+      <button class="tile" type="button" data-go="ai" id="tAi"><span class="k">AI 模擬面試</span><span class="v">—</span><span class="s"></span></button>
+      <button class="tile" type="button" data-go="cost" id="tToday"><span class="k">今天花費</span><span class="v">—</span><span class="s"></span></button>
+      <button class="tile" type="button" data-go="cost" id="tMonth"><span class="k">近 30 天花費</span><span class="v">—</span><span class="s"></span></button>
+      <button class="tile" type="button" data-go="rp" id="tRp"><span class="k">未處理回報</span><span class="v">—</span><span class="s"></span></button>
+      <button class="tile" type="button" data-go="acct" id="tCodes"><span class="k">可用邀請碼</span><span class="v">—</span><span class="s"></span></button>
+      <button class="tile" type="button" data-go="acct" id="tUsers"><span class="k">登入過的帳號</span><span class="v">—</span><span class="s"></span></button>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="管理項目">
+      <button role="tab" type="button" data-tab="ai" aria-selected="true">開關</button>
+      <button role="tab" type="button" data-tab="acct" aria-selected="false">邀請碼</button>
+      <button role="tab" type="button" data-tab="rp" aria-selected="false">回報<span class="badge" id="rpBadge" hidden></span></button>
+      <button role="tab" type="button" data-tab="cost" aria-selected="false">花費</button>
+      <button role="tab" type="button" data-tab="sys" aria-selected="false">系統</button>
+    </nav>
+
+    <!-- 面試開關 -->
+    <div class="pane" data-pane="ai" role="tabpanel">
+      <div class="card">
+        <div class="fine">AI 模擬面試</div>
+        <div class="state" id="state">—</div>
+        <p class="fine" id="sub" style="margin-top:6px"></p>
+        <button class="big" id="toggle" type="button" disabled>—</button>
+        <p class="msg" id="pmsg" role="status"></p>
+      </div>
+      <div class="card" id="accessCard">
+        <h2>誰可以使用</h2>
+        <p class="fine" id="authOff" hidden>目前沒有啟用登入（<code>wrangler.toml</code> 的 <code>GOOGLE_CLIENT_ID</code> 是空的），AI 模擬面試維持「不用登入」。填入 Client ID 並重新部署後，這裡和「邀請碼與名單」的設定才會生效。</p>
+        <div id="accessOn" hidden>
+          <p class="fine" style="margin-bottom:4px">登入後要有下面其中一項才能用：邀請碼、白名單 Email、開放所有登入者，或免費試用。</p>
+          <div class="sw"><div><b id="openState">—</b><div class="fine" id="openSub"></div></div><button id="openBtn" type="button">—</button></div>
+          <div class="sw"><div><b id="trialState">—</b><div class="fine" id="trialSub"></div></div><button id="trialBtn" type="button">—</button></div>
+          <p class="msg" id="smsg" role="status"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 邀請碼與名單 -->
+    <div class="pane" data-pane="acct" role="tabpanel" hidden>
+      <div class="card" id="acctCard">
+        <p class="fine" id="authOff2" hidden>目前沒有啟用登入，邀請碼與白名單暫時用不到。</p>
+        <div id="authOn" hidden>
+          <h2>產生邀請碼</h2>
+          <p class="fine">給買家、合作班級或補習班。學生用 Google 登入後輸入這組碼就能使用。</p>
+          <form id="codeForm" autocomplete="off" style="margin-top:10px">
+            <div class="grid">
+              <div class="span2"><label for="cName">名稱（買家／班級／補習班）</label><input id="cName" maxlength="30" required placeholder="例如：○○補習班 高三A班"></div>
+              <div><label for="cDaily">每人每天場數</label><input id="cDaily" type="number" min="1" max="20" value="3"></div>
+              <div><label for="cMax">可兌換人數（0＝不限）</label><input id="cMax" type="number" min="0" max="5000" value="30"></div>
+              <div><label for="cDays">有效天數（0＝不限）</label><input id="cDays" type="number" min="0" max="730" value="90"></div>
+            </div>
+            <button class="pri" type="submit">產生邀請碼</button>
+          </form>
+          <div class="newcode" id="newCode" hidden>新的邀請碼：<b id="newCodeText"></b>
+            <div class="row"><button id="copyCode" type="button" class="sm">複製邀請碼</button><button id="copyMsg" type="button" class="sm">複製給買家的訊息</button></div>
+          </div>
+          <p class="msg" id="amsg" role="status"></p>
+        </div>
+      </div>
+      <div class="card" data-auth>
+        <h2>邀請碼列表</h2>
+        <p class="msg" id="cmsg" role="status"></p>
+        <div class="tbl"><table id="codeTbl" class="cards"><thead><tr><th>邀請碼</th><th>名稱</th><th>已兌換</th><th>每天</th><th>到期</th><th>狀態</th><th></th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="card" data-auth>
+        <h2>白名單 Email</h2>
+        <p class="fine">不用邀請碼，直接放行（例如老師、合作夥伴）。</p>
+        <form id="allowForm" autocomplete="off" style="margin-top:10px">
+          <div class="grid">
+            <div class="span2"><label for="aEmail">Google 帳號 Email</label><input id="aEmail" type="email" required placeholder="name@gmail.com"></div>
+            <div><label for="aGroup">群組名稱</label><input id="aGroup" maxlength="30" placeholder="例如：老師"></div>
+            <div><label for="aDaily">每天場數</label><input id="aDaily" type="number" min="1" max="20" value="3"></div>
+          </div>
+          <button class="pri" type="submit">加入白名單</button>
+        </form>
+        <div class="tbl"><table id="allowTbl" class="cards"><thead><tr><th>Email</th><th>群組</th><th>每天</th><th></th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="card" data-auth>
+        <h2>使用者</h2>
+        <p class="fine">登入過的 Google 帳號，最近登入的排前面（最多列 300 位）。</p>
+        <input id="userQ" class="search" type="search" placeholder="搜尋 Email 或邀請碼" aria-label="搜尋使用者">
+        <p class="msg" id="umsg" role="status"></p>
+        <div class="tbl"><table id="userTbl" class="cards"><thead><tr><th>Email</th><th>邀請碼</th><th>今天已用</th><th>最後登入</th><th>狀態</th><th></th></tr></thead><tbody></tbody></table></div>
+        <p class="fine" id="userNote"></p>
+      </div>
+    </div>
+
+    <!-- 資料回報 -->
+    <div class="pane" data-pane="rp" role="tabpanel" hidden>
+      <div class="card">
+        <h2>資料回報</h2>
+        <p class="fine">使用者在落點工具按「回報資料有誤」送出的內容，保存 180 天後自動刪除。</p>
+        <div class="chips" id="rpTools" aria-label="依工具篩選"></div>
+        <div class="row" style="align-items:center"><button id="rpReload" type="button" class="sm" style="flex:none">重新整理回報</button><label class="fine" style="display:flex;gap:6px;align-items:center;margin:0;font-weight:400"><input id="rpAll" type="checkbox" style="width:auto;min-height:0"> 也顯示已處理的</label></div>
+        <p class="msg" id="rpmsg" role="status"></p>
+        <div id="rpList"></div>
+      </div>
+    </div>
+
+    <!-- 花費 -->
+    <div class="pane" data-pane="cost" role="tabpanel" hidden>
+      <div class="card">
+        <h2>AI 花費（估算）</h2>
+        <p class="fine">依每次呼叫 Claude 實際用掉的 token 數乘上官方牌價估算（1 美元以 32 元台幣計），不含擬真語音（Azure 免費額度）。實際金額以 Anthropic Console 帳單為準。</p>
+        <div class="sums" id="sums"></div>
+        <div class="chart" id="chart" aria-hidden="true"></div>
+        <p class="fine" style="margin-top:6px">每一條是一天的花費，橘色是今天。</p>
+      </div>
+      <div class="card">
+        <h2>每日明細</h2>
+        <div class="tbl"><table id="useTbl" class="cards"><thead><tr><th>日期</th><th>場數</th><th>總評</th><th>AI 呼叫</th><th>花費</th><th>平均每場</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- 系統 -->
+    <div class="pane" data-pane="sys" role="tabpanel" hidden>
+      <div class="card">
+        <h2>系統狀態</h2>
+        <dl style="margin-top:10px">
+          <dt>今天的 AI 呼叫數／全站每日上限</dt><dd id="calls">—</dd>
+          <dt>昨天的 AI 呼叫數</dt><dd id="yest">—</dd>
+          <dt>本月擬真語音字數／Azure 免費額度</dt><dd id="ttsUse">—</dd>
+          <dt>上次切換 AI 開關</dt><dd id="changed">—</dd>
+          <dt>設定狀態</dt><dd id="keys">—</dd>
+        </dl>
+      </div>
+      <p class="fine">這一頁沒有連結、不會被搜尋引擎收錄；真正的保護是管理密碼。暫停只影響 AI 模擬面試（含 AI 語音），落點分析、我的志願等功能照常運作。密碼只存在這個分頁，關掉分頁就要重新登入。</p>
+    </div>
+  </section>
+</main>
+<script src="/placementtw-brand-demo/assets/admin.js?v=202612171417"></script>
+</body>
+</html>

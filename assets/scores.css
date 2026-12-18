@@ -1,0 +1,88 @@
+/* 歷年分數查詢（/scores/）。色票、字型由 site.css／theme.css 提供，這裡只放版面。 */
+.sc-head{padding-block:clamp(24px,4vw,40px) 8px;}
+.sc-head h1{font-size:clamp(26px,4.4vw,38px); margin-bottom:10px;}
+.sc-lead{color:var(--ink-2); max-width:44em; margin:0 0 6px;}
+.sc-paths{display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 12px;}
+.sc-paths button{font:inherit; font-size:15px; font-weight:600; padding:9px 18px; border-radius:10px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink-2); cursor:pointer;}
+.sc-paths button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff;}
+.sc-paths button:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.sc-note{font-size:13.5px; color:var(--ink-2); background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin:0 0 14px;}
+.sc-filters{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:10px;}
+.sc-filters label{display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--ink-2);}
+.sc-filters input,.sc-filters select{font:inherit; font-size:14.5px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); min-width:0;}
+.sc-filters .q{grid-column:span 2;}
+.sc-sum{font-size:13px; color:var(--muted); margin:6px 0 8px;}
+
+.sc-tw{background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+.sc-table{width:100%; border-collapse:collapse; font-size:14.5px;}
+.sc-table thead th{font-size:13px; font-weight:600; color:var(--ink-2); text-align:right; padding:10px 12px; background:var(--surface-2); border-bottom:1px solid var(--line);}
+.sc-table thead th:first-child{text-align:left;}
+.sc-row{cursor:pointer; border-top:1px solid var(--line);}
+.sc-row:hover{background:#f6f8fe;}
+.sc-row:focus-visible{outline:2px solid var(--accent); outline-offset:-2px;}
+.sc-row.open{background:#f6f8fe;}
+.sc-name{text-align:left; font-weight:400; padding:10px 12px; min-width:0;}
+.sc-school{display:block; font-size:13px; color:var(--muted);}
+.sc-dept{display:block; font-family:var(--head); font-size:16px; color:var(--ink); font-weight:700;}
+.sc-meta{display:block; font-size:13px; color:var(--muted); margin-top:2px;}
+.sc-y{text-align:right; padding:10px 12px; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--ink);}
+.sc-y[data-y="115"]{font-weight:700;}
+.sc-y small{display:block; font-size:12px; color:var(--muted); font-weight:400;}
+.sc-y.diff small{color:var(--accent-2);}
+.sc-d{text-align:right; padding:10px 12px; white-space:nowrap;}
+.sc-chg{font-size:13px; font-weight:600; font-variant-numeric:tabular-nums;}
+.sc-chg b{font-size:12px; margin-right:3px;}
+.sc-chg.up{color:#b3261e;}
+.sc-chg.down{color:#1f7a3a;}
+.sc-chg.flat,.sc-chg.none{color:var(--muted); font-weight:400;}
+.sc-empty{padding:24px 12px; text-align:center; color:var(--muted);}
+.sc-detail td{padding:4px 12px 16px; background:#f6f8fe;}
+.sc-dwrap{display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:18px; align-items:start;}
+.sc-chart{width:100%; height:auto; display:block; background:var(--surface); border:1px solid var(--line); border-radius:8px;}
+.sc-chart .grid{stroke:#e4e8f2; stroke-width:1;}
+.sc-chart .ax{font-size:12px; fill:var(--muted);}
+.sc-chart .ln{stroke:var(--accent); stroke-width:2; stroke-linecap:round;}
+.sc-chart .pt{fill:var(--accent); stroke:var(--surface); stroke-width:2;}
+.sc-chart .lab{font-size:12px; font-weight:700; fill:var(--ink); font-variant-numeric:tabular-nums;}
+.sc-chart .ar{fill:rgba(47,85,200,.09);}
+.sc-chart .hl{fill:var(--mark,#ffe36e);}
+/* 剛點開的那一列：線一段段畫出、點與數字依序出現（2026-11-29）。最後停在完整的圖，關掉動態效果的人直接看到完整的圖 */
+@media (prefers-reduced-motion:no-preference){
+  .sc-chart.anim .ln{stroke-dasharray:var(--len); stroke-dashoffset:var(--len); animation:sc-draw .45s cubic-bezier(.3,.7,.2,1) forwards;}
+  .sc-chart.anim .pt,.sc-chart.anim .hl,.sc-chart.anim .lab{opacity:0; animation:sc-in .3s ease forwards;}
+  .sc-chart.anim .ar{opacity:0; animation:sc-in .6s ease forwards;}
+}
+@keyframes sc-draw{to{stroke-dashoffset:0;}}
+@keyframes sc-in{to{opacity:1;}}
+.sc-axnote,.sc-nochart{font-size:13px; color:var(--muted); margin:6px 0 0;}
+.sc-dt{font-size:13px; font-weight:600; color:var(--ink); margin:2px 0 4px;}
+.sc-lines{margin:0; padding-left:18px; font-size:13.5px; color:var(--ink-2);}
+.sc-lines li{margin-bottom:3px;}
+.sc-diff{font-style:normal; color:var(--accent-2);}
+.sc-per{font-size:13px; color:var(--muted); margin:6px 0 0;}
+.sc-go{margin:10px 0 0; font-size:14px;}
+.sc-go a{font-weight:600; text-decoration:none;}
+.sc-go{display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px;}
+.sc-rp{font:inherit; font-size:13px; padding:4px 10px; border:1px solid var(--line,#d9dfec); border-radius:999px; background:transparent; color:var(--ink-2,#4b5473); cursor:pointer;}
+.sc-more{display:block; margin:14px auto 0; font:inherit; font-size:14.5px; padding:9px 20px; border-radius:10px; border:1.5px solid var(--accent); background:var(--surface); color:var(--accent); cursor:pointer;}
+.sc-disc{font-size:13px; color:var(--muted); margin:18px 0 40px;}
+
+/* 手機：表格改成一列一張卡，三年的數字排成一行 */
+@media (max-width:640px){
+  .sc-filters .q,.sc-filters label:last-child{grid-column:1 / -1;}
+  .sc-table thead{display:none;}
+  .sc-table,.sc-table tbody{display:block;}
+  .sc-row{display:grid; grid-template-columns:repeat(3,1fr) auto; padding:10px 12px; gap:2px 6px;}
+  .sc-name{grid-column:1 / -1; padding:0 0 6px;}
+  .sc-y,.sc-d{padding:0; text-align:left;}
+  .sc-y::before{content:attr(data-y) " 年"; display:block; font-size:12px; color:var(--muted); font-weight:400;}
+  .sc-d{align-self:end;}
+  .sc-detail{display:block;}
+  .sc-detail td{display:block; padding:4px 12px 16px;}
+  .sc-dwrap{grid-template-columns:minmax(0,1fr);}
+}
+@media (prefers-reduced-motion:no-preference){ .sc-row{transition:background-color .12s;} }
+
+/* ---- 手機操作（2026-11-21）：輸入框 16px 免 iPhone 自動放大、點擊範圍至少 44px ---- */
+@media (max-width:860px){ .sc-filters input, .sc-filters select{font-size:16px;} }
+@media (pointer:coarse), (max-width:860px){ .sc-filters input, .sc-filters select, .sc-more, .sc-paths button, .sc-rp, .sc-go a{min-height:44px;} .sc-go a{display:inline-flex; align-items:center;} }

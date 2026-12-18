@@ -1,0 +1,24 @@
+/* 統測升科大頁：版面沿用 tech.css，這裡只放不一樣的地方 */
+.tve .yr-m{font-size:13px; line-height:1.35; overflow-wrap:anywhere;}   /* 這裡放的是「英文數學 25・專一專二 26」這種多輪門檻，比 tech 的單一數字長 */
+.tve .yr-f{font-size:13px; color:var(--muted);}
+.tve .tc-acts{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px;}
+.tve .fav[aria-pressed="true"]{background:var(--good-bg); color:var(--good); border-color:#bfe3b5;}
+.tve table.mine td{vertical-align:top; text-align:left;}
+.tve table.mine tr.clash td{background:var(--warn-bg, #fff4dc);}
+.tve .bad-t{color:var(--bad);}
+@media (max-width:560px){
+  .tve .tw:has(> table.mine)::before{content:none;}  /* 這張表手機是直排小卡，沒有東西可滑 */
+  .tve table.mine, .tve table.mine tbody{display:block; min-width:0;}
+  .tve table.mine thead{display:none;}
+  .tve table.mine tr{display:block; padding:10px 6px; border-bottom:1px solid var(--line);}
+  .tve table.mine td{display:block; border:0; padding:2px 4px;}
+  .tve table.mine td[data-l]::before{content:attr(data-l) "："; color:var(--ink-2);}
+}
+.tve .tc-sub b{color:var(--ink);}
+.tve .cat-row{display:flex; flex-direction:column; gap:4px; margin-bottom:12px; font-size:14px; font-weight:600;}
+.tve .cat-row select{font:inherit; font-size:16px; font-weight:400; min-height:44px; width:100%; max-width:420px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink);}
+.tve .cat-row select:focus{outline:2px solid var(--accent); outline-offset:1px;}
+.tve #mine button:disabled{opacity:.35; cursor:default;}   /* 第一個不能再往前、最後一個不能再往後 */
+.tve .q-dl dt{font-weight:700; margin-top:8px;}
+.tve .q-dl dd{margin:2px 0 0;}
+.tve .pick-cards{display:grid; gap:12px; margin:16px 0;}

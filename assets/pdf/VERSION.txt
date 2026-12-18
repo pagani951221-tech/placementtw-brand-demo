@@ -1,0 +1,1 @@
+pdf.js 6.4.299 (pdfjs-dist legacy build), 2026-11-02 升級自 3.11.174

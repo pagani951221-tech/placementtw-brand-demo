@@ -1,0 +1,23 @@
+{
+  "name": "學測落點分析",
+  "short_name": "落點分析",
+  "description": "輸入學測成績，對照個人申請、科大四技、分科分發、繁星推薦的歷年標準；再用 AI 模擬面試練習第二階段。",
+  "lang": "zh-Hant-TW",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#2f55c8",
+  "icons": [
+    { "src": "/placementtw-brand-demo/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/placementtw-brand-demo/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/placementtw-brand-demo/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "大學個人申請", "url": "/placementtw-brand-demo/tool/", "icons": [{ "src": "/placementtw-brand-demo/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "繁星推薦", "url": "/placementtw-brand-demo/star/", "icons": [{ "src": "/placementtw-brand-demo/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "分科分發入學", "url": "/placementtw-brand-demo/fenfa/", "icons": [{ "src": "/placementtw-brand-demo/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "AI 模擬面試", "url": "/placementtw-brand-demo/interview/", "icons": [{ "src": "/placementtw-brand-demo/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

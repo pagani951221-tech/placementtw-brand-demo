@@ -1,0 +1,308 @@
+/* 全站風格：「讀書筆記」的字型與色票（霞鶩文楷標題、藍色原子筆 #2f55c8、黃色螢光筆、冷白紙），
+   2026-11-30 版面改用預覽 C 的「清爽卡片」排法（站長指定：用 C 的設計，字型與色調不變）：
+   淺灰底＋白色無框圓角卡、導覽目前頁用深色膠囊、半透明頂部列、輸入格與結果卡放大、數字 Inter 等寬、按下有回饋。
+   參考：Apple HIG、Material 3（色階代替陰影、關鍵結果放大）、Toss（主色只用在按鈕與入口）。C 原檔在 preview/theme-C.css。
+   最後載入，覆蓋 site.css 與各工具 CSS；版面結構仍由各自的 CSS 負責。
+   維持淺色單一主題（站長要求只用淺色系）。結果標示的綠／紅／灰意義不變。 */
+:root{
+  --bg:#f5f7fb; --surface:#ffffff; --surface-2:#ebeff8;
+  --ink:#1d2742; --ink-2:#4b5473; --muted:#5f6680;
+  --line:#d9dfec; --accent:#2f55c8; --accent-2:#a85800; --accent-2-soft:#fff4c2;
+  --mark:#ffe36e;
+  --unknown:#666a75; --unknown-bg:#eceff5; --warn:#966000;
+  --head:'LXGW WenKai TC','PingFang TC','Noto Sans TC','Microsoft JhengHei',serif;
+  --accent-ink:#ffffff; --accent-soft:#e8eefc; --accent-line:#c9d6f5;
+  --r-card:16px; --r-ctl:10px;
+}
+
+/* 字：標題維持霞鶩文楷（只有 400/700），內文與數字 Inter 等寬 */
+/* 字型瘦身（2026-11-30）：中文內文用手機／電腦內建字體（iPhone 蘋方、Android Noto、Windows 微軟正黑），
+   不再從 Google Fonts 下載 Noto Sans TC（首次開頁省約 1MB）；只下載 Inter（數字與英文）和霞鶩文楷粗體（標題）。 */
+body{background:var(--bg)!important; color:var(--ink); font-family:'Inter',-apple-system,BlinkMacSystemFont,'PingFang TC','Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei',system-ui,sans-serif; font-feature-settings:"tnum" 1,"ss01" 1;}
+button,input,select,textarea{font-family:inherit;}
+h1,h2,h3,.brand,.steps .n,.peek-row b,.sum-n,.top h1{font-family:var(--head)!important; letter-spacing:.01em; font-weight:700;}
+.hero h1{font-size:clamp(32px,7.4vw,56px)!important; line-height:1.25!important; font-weight:700;}
+
+/* 導覽：半透明玻璃只用在頂部列 */
+.site-head{background:color-mix(in srgb,var(--bg) 78%,transparent)!important; backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line);}
+.brand-mark{background:var(--accent)!important; color:var(--accent-ink)!important; border-radius:10px!important; font-family:var(--head)!important;}
+.site-nav a{border-radius:999px!important; font-weight:600;}
+.site-nav a[aria-current="page"]{background:var(--ink)!important; color:var(--bg)!important; box-shadow:none!important; padding-inline:12px;}
+
+/* 首頁 */
+.hero{background:var(--bg)!important; background-image:none!important; border-bottom:0!important;}
+.eyebrow{color:var(--accent)!important; font-weight:700; letter-spacing:0!important; background:var(--accent-soft); display:inline-block; padding:4px 12px; border-radius:999px;}
+.pick{background:var(--bg)!important; border-bottom:0!important;}
+.pick-card{background:var(--surface)!important; border:0!important; border-radius:var(--r-card)!important; padding:18px!important; transition:transform .15s;}
+.pick-card:active{transform:scale(.98);}
+.pick-card b{font-family:var(--head); font-size:21px!important; font-weight:700; color:var(--ink)!important;}
+.pick-card b::after{content:" →"; color:var(--accent);}
+/* 選區改成一條細列（2026-12-08）：讓「輸入學測成績」大標題留在第一個畫面 */
+.pick{padding-block:14px 0!important;}
+.pick .wrap-s{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px;}
+.pick-q{margin:0!important; font-size:15px!important; color:var(--ink-2)!important;}
+.pick-grid{display:flex!important; gap:10px!important;}
+.pick-card{flex-direction:row!important; align-items:baseline; gap:8px!important; padding:10px 16px!important; min-height:44px; border-radius:999px!important;}
+.pick-card b{font-size:17px!important;}
+.pick-card span{font-size:13px!important;}
+.pick + .hero{padding-top:clamp(20px,4vw,48px)!important;}
+@media (max-width:560px){ .pick-grid{width:100%;} .pick-card{flex:1 1 0; flex-direction:column!important; gap:0!important; padding:10px 14px!important; border-radius:16px!important;} }
+/* 段落標題：保留讀書筆記的黃色螢光筆畫線（2026-11-30 站長要求加回） */
+.sec h2,.prose h2{display:inline; background-image:linear-gradient(transparent 62%, var(--mark) 62%, var(--mark) 92%, transparent 92%); box-decoration-break:clone; -webkit-box-decoration-break:clone; padding:0 .12em; font-size:clamp(24px,5vw,34px); line-height:1.5;}
+.sec h2 + *{margin-top:20px;}
+.sec h2 + .sec-lead{margin-top:12px;}
+.prose h2{display:table;}
+.sec.alt{background:var(--surface)!important;}
+.feat,.peek,.faq details{background:var(--surface)!important; border:0!important; border-radius:var(--r-card)!important;}
+.sec.alt .feat,.sec.alt .peek{background:var(--bg)!important;}
+.feat h3{color:var(--ink)!important; font-size:20px!important;}
+.feat-tag{background:var(--accent-soft)!important; color:var(--accent)!important; border-radius:999px!important; font-weight:700; padding:2px 10px!important;}
+.steps .n{background:var(--accent)!important; color:var(--accent-ink)!important; border-radius:999px;}
+.tick li::before{border-color:var(--accent)!important;}
+.site-foot{background:var(--surface)!important;}
+
+/* 按鈕：主色只出現在主要按鈕 */
+.btn-cta{border-radius:14px!important; border:0!important; background:var(--surface)!important; color:var(--ink)!important; padding:14px 22px!important; font-weight:700; transition:transform .12s;}
+.btn-cta.primary{background:var(--accent)!important; color:var(--accent-ink)!important;}
+.btn-cta:active,.btn:active{transform:scale(.97);}
+.btn{border-radius:var(--r-ctl)!important; font-weight:700;}
+.btn.primary{background:var(--accent)!important; border-color:var(--accent)!important; color:var(--accent-ink)!important;}
+
+/* 工具頁 */
+.top h1{color:var(--ink)!important; font-size:30px!important;}
+.badge-meta{background:var(--surface)!important; border:0!important;}
+.card{border:0!important; border-radius:var(--r-card)!important;}
+.field label{font-size:13px!important; font-weight:600; color:var(--ink-2)!important;}
+.field input[type=number],.field select{background:var(--surface-2)!important; border:1.5px solid transparent!important; border-radius:var(--r-ctl)!important; font-size:18px!important; font-weight:600; padding:11px 12px!important; font-family:'Inter','Noto Sans TC',sans-serif;}
+.field input:focus,.field select:focus{outline:0!important; border-color:var(--accent)!important; background:var(--surface)!important;}
+.tab{border-radius:999px!important; border:0!important; background:var(--surface)!important; font-weight:600; padding:7px 14px!important;}
+.tab.on,.tab[aria-pressed="true"]{background:var(--ink)!important; color:var(--bg)!important;}
+.tag{border:0!important; background:var(--surface-2)!important;}
+
+/* 結果卡：拿掉左側色條與框線，把結果放大成卡片上最顯眼的東西 */
+.row{border:0!important; border-radius:var(--r-card)!important; padding:16px!important; transition:transform .12s;}
+.row:active{transform:scale(.99);}
+.row .tier-stripe{width:5px!important; border-radius:5px;}
+.row .school{font-size:13px!important; font-weight:600; color:var(--muted)!important;}
+.row .major{font-size:18px!important; font-weight:700!important;}
+.pill{font-size:14px!important; padding:7px 13px!important; font-weight:800!important;}
+.mini{font-size:13px!important; padding:3px 9px!important;}
+
+/* 結果卡統一（2026-11-30 站長同意）：四技、分科、繁星、統測的 .tc 卡和個申的 .row 卡用同一種外框——
+   白底無框線圓角、左側圓角色條表示結果（綠過／橘接近／紅未過／灰無法判斷，旁邊一定有文字標籤）、學校灰色小字、系名粗體大字。
+   卡片內容（三年分數格、詳細資料、收藏）各工具不同，不動。 */
+.tc{border:0!important; border-radius:var(--r-card)!important; position:relative; padding:16px 16px 14px 29px!important;}
+.tc::before{content:""; position:absolute; left:12px; top:16px; bottom:16px; width:5px; border-radius:5px; background:var(--unknown);}
+.tc.st-pass::before{background:var(--good);} .tc.st-near::before{background:var(--warn);} .tc.st-fail::before{background:var(--bad);}
+.tc.st-chk::before{background:var(--bad);}
+.tc.lv-mid::before{background:#8fbf5a;}
+.tc-school{font-size:13px; font-weight:600; color:var(--muted);}
+.tc h3{font-family:inherit!important; font-size:18px!important; font-weight:700!important; letter-spacing:0!important; margin-top:2px;}
+
+/* 結果卡排法和個申一樣（2026-11-30 站長要求）：.tc-r＝左邊學校／系名／三年一行／重點，右邊（收藏星號）名額、結果標籤；
+   手機：校系資訊用滿整行，收藏、名額、標籤移到下面一排（同個申）。三年分數格在「看詳細資料」裡。 */
+.tc-r .tc-top{flex-wrap:nowrap; align-items:center; gap:14px;}
+.tc-r .tc-name{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px;}
+.tc-r .tc-name > p{margin:0;}
+.tc-side{display:flex; align-items:center; gap:12px; flex:none;}
+.tc-side .tc-tags{align-items:flex-end;}
+.tc-q{font-size:13px; color:var(--muted); white-space:nowrap; line-height:1.5; text-align:left;}
+.tc-q .tc-gap,.tc-q .yr-f{display:block; font-size:13px; color:var(--muted); font-weight:400;}
+.tc-yl{font-size:13.5px; color:var(--ink-2);}
+.tc-yl b{color:var(--ink); font-variant-numeric:tabular-nums;}
+.tc-r .tc-detail .yrs{margin-bottom:4px;}
+.tc .fav-btn{flex:none; font:inherit; font-size:20px; line-height:1; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--muted); cursor:pointer; padding:0;}
+.tc .fav-btn:hover{border-color:var(--accent-2); color:var(--accent-2);}
+.tc .fav-btn[aria-pressed="true"]{color:var(--accent-2); background:var(--accent-2-soft); border-color:var(--accent-2);}
+@media (max-width:600px){
+  .tc-r .tc-top{flex-direction:column; align-items:stretch; gap:10px;}
+  .tc-side{justify-content:flex-start;}
+  .tc-side .tc-tags{margin-left:auto;}
+  .tc-q br{display:none;}
+  .tc-q{white-space:normal;}
+}
+.list:has(.tc-r){grid-template-columns:minmax(0,1fr); gap:10px;}
+@media (min-width:601px){ .tc-q{width:9.5em; white-space:normal;} }
+@media (max-width:600px){ .tc-q{white-space:nowrap; flex:0 1 auto; min-width:0;} .tc-q .tc-gap{white-space:normal;} }
+@media (max-width:600px){ .tc-side{flex-wrap:wrap; row-gap:8px;} .tc-q{flex:none;} }
+.tc-side .tc-tags{flex-direction:column!important; align-items:flex-end!important; gap:4px!important; flex-wrap:nowrap!important;}
+.tc-side .three{font-size:13px; white-space:nowrap;}
+
+/* 「看詳細資料」的三年趨勢圖與名額長條（2026-11-30，trend.js；和個申詳細頁同一種樣子） */
+.tr-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; margin-bottom:4px;}
+.tr-card{background:var(--surface-2); border-radius:12px; padding:10px 10px 6px;}
+.tr-title{font-size:13px; font-weight:600; color:var(--ink-2); text-align:center; margin-bottom:2px;}
+.tr-svg{display:block; width:100%; height:auto;}
+.tr-ax{font-size:12px; fill:var(--muted);}
+.tr-ln{stroke:var(--accent); stroke-width:2; stroke-linecap:round;}
+.tr-ar{fill:rgba(47,85,200,.10);}
+.tr-pt{fill:var(--accent); stroke:var(--surface); stroke-width:2;}
+.tr-pt.off{fill:var(--surface); stroke:var(--muted); stroke-width:1.5;}
+.tr-lab{font-size:12px; font-weight:700; fill:var(--ink); font-variant-numeric:tabular-nums;}
+.tr-note{margin:4px 2px 2px; font-size:13px; color:var(--muted);}
+.tr-bars{display:flex; align-items:flex-end; gap:14px; height:112px; padding:4px 8px 0;}
+.tr-bc{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:5px; height:100%;}
+.tr-b{width:100%; max-width:46px; border-radius:6px 6px 2px 2px; background:var(--accent); min-height:2px; transform-origin:bottom;}
+.tr-bc:nth-child(1) .tr-b{background:#7d96dd;} .tr-bc:nth-child(2) .tr-b{background:#5574d2;}
+.tr-bv{font-size:13px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums;}
+.tr-bl{font-size:12px; color:var(--muted);}
+@media (prefers-reduced-motion:no-preference){
+  .tr-svg.anim .tr-ln{stroke-dasharray:var(--len); stroke-dashoffset:var(--len); animation:tr-draw .45s cubic-bezier(.3,.7,.2,1) forwards;}
+  .tr-svg.anim .tr-pt,.tr-svg.anim .tr-lab{opacity:0; animation:tr-in .3s ease forwards;}
+  .tr-svg.anim .tr-ar{opacity:0; animation:tr-in .6s ease forwards;}
+  .tr-bars.anim .tr-b{transform:scaleY(0); animation:tr-grow .65s cubic-bezier(.2,.9,.3,1.15) forwards;}
+  .tr-bars.anim .tr-bv[data-v]{opacity:0; animation:tr-in .3s ease forwards;}
+}
+@keyframes tr-draw{to{stroke-dashoffset:0;}}
+@keyframes tr-in{to{opacity:1;}}
+@keyframes tr-grow{to{transform:scaleY(1);}}
+/* 收起來的說明（個申詳細頁、各工具「看詳細資料」共用） */
+.hint-more{margin:0;}
+.hint-more summary{cursor:pointer; font-size:13px; color:var(--accent); font-weight:600; padding:6px 0; min-height:44px; display:flex; align-items:center; gap:6px; list-style:none;}
+.hint-more summary::-webkit-details-marker{display:none;}
+.hint-more summary::before{content:"▸"; font-size:12px; transition:transform .15s;}
+.hint-more[open] summary::before{transform:rotate(90deg);}
+.tr-yn{margin:6px 0 0; font-size:13px; color:var(--ink-2);}
+/* 和個申詳細頁同一套顏色（2026-12-01 站長：太單調）：名額長條依年份藍／橘／黃，圖表標題用橘色小標 */
+.tr-bc:nth-child(1) .tr-b{background:#2a78d6;} .tr-bc:nth-child(2) .tr-b{background:#eb6834;} .tr-bc:nth-child(3) .tr-b{background:#eda100;}
+.tr-title{color:var(--accent-2); font-size:13px; font-weight:700; text-align:left; margin:2px 2px 6px;}
+.tr-lab{paint-order:stroke; stroke:var(--surface-2); stroke-width:4px; stroke-linejoin:round;}
+/* 結果卡片依序滑入 + 競爭力指數從 0 跳到最後的值（index.base.html 的 renderList / pillHtml 加的 class）。
+   .pn 裡是真正的文字，讀螢幕軟體與測試讀的都是它；畫面上顯示的是 ::before 的計數器。 */
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@media (prefers-reduced-motion:no-preference){
+  .row-in{animation:row-in .45s cubic-bezier(.2,.7,.2,1) backwards; animation-delay:calc(var(--i,0) * 45ms);}
+  @keyframes row-in{from{opacity:0; transform:translateY(14px);}}
+  .pill.count{position:relative; font-variant-numeric:tabular-nums; counter-reset:n var(--n); animation:pill-count .9s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(var(--i,0) * 45ms + .15s);}
+  .pill.count::before{content:counter(n) "分";}
+  .pill.count .pn{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+  @keyframes pill-count{from{--n:0;} to{--n:var(--to);}}
+}
+/* 工具頁 H1 下方的出處行（資料來源・更新日・整理者）與工具下方的靜態摘要表（2026-12-08） */
+.prov{font-size:13px; color:var(--ink-2); margin:4px 0 10px; line-height:1.6;}
+.prov a{color:var(--accent);}
+.tbl-x{overflow-x:auto;}
+.data-sum caption{caption-side:bottom; text-align:left; font-size:13px; color:var(--muted); padding-top:6px;}
+.data-sum td{font-variant-numeric:tabular-nums;}
+/* 固定列在窄螢幕是兩排（約 115px），點目錄跳段落時標題會被蓋住：多留 56px（各標題原本已有約 70px）（2026-12-14） */
+@media (max-width:1100px){ html{scroll-padding-top:56px;} }
+/* 可以點的東西，滑鼠移上去要有變化（2026-12-14） */
+@media (hover:hover){
+  .row:hover,.sc-paths button:not([aria-pressed="true"]):hover{box-shadow:inset 0 0 0 1.5px var(--accent);}
+  .tab:not(.on):not([aria-pressed="true"]):hover{background:var(--surface-2)!important;}
+  .run-btn:hover{filter:brightness(.93);}
+  .tc-more:hover{text-decoration-thickness:2px;}
+}
+
+/* ===== 首頁「筆記本內頁」風（2026-12-15 站長從三個方向選了 A，預覽在 preview/notebook2/；取代同日的「去掉套版感」版）。首頁與 /tve/start/ 共用。黃色螢光筆標題、字型、色票、綠／紅／橘意義都不動 ===== */
+/* 首屏：筆記本橫線＋紅色邊線、波浪線小標、大標題螢光筆畫過去、示意結果像貼上去的紙、手寫註記（.nb-note 在 pages.py） */
+.hero{position:relative; overflow:hidden;
+  background-image:repeating-linear-gradient(180deg,transparent 0 35px,#dde5f6 35px 36px)!important;
+  background-color:var(--bg)!important;}
+.hero::before{content:""; position:absolute; top:0; bottom:0; left:max(12px,calc(50% - 600px)); width:2px; background:#f0b9b9;}
+.hero .hero-grid{position:relative; z-index:1}
+/* 小標：藍筆字＋手畫波浪線 */
+.hero .eyebrow{background:none!important; padding:0!important; border-radius:0!important; font-family:var(--head); font-size:18px;
+  color:var(--accent)!important; text-decoration:underline wavy var(--accent); text-decoration-thickness:1.5px; text-underline-offset:8px;}
+/* 大標：更大、最後三個字用螢光筆畫過去 */
+.hero h1{font-size:clamp(36px,5vw,54px)!important; line-height:1.22!important;}
+.hero h1 .nw{background-image:linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 90%, transparent 90%);
+  background-repeat:no-repeat; background-size:100% 100%; padding:0 .08em; animation:nbHl .7s .35s cubic-bezier(.3,.7,.2,1) both;}
+@keyframes nbHl{from{background-size:0% 100%}to{background-size:100% 100%}}
+/* 示意結果：一張用紙膠帶貼上去的紙 */
+.hero .peek{position:relative; transform:rotate(1.6deg); border-radius:4px!important; padding:26px 20px 18px!important;
+  box-shadow:0 1px 0 #e3e7f0, 0 18px 40px -18px rgba(29,39,66,.35)!important; overflow:visible;
+  background:#fff repeating-linear-gradient(180deg,transparent 0 27px,#eef2fa 27px 28px)!important;
+  animation:nbIn .6s .15s cubic-bezier(.2,.7,.2,1) both;}
+@keyframes nbIn{from{opacity:0; transform:translateY(18px) rotate(3deg)}to{opacity:1; transform:rotate(1.6deg)}}
+.hero .peek::before,.hero .peek::after{content:""; position:absolute; top:-12px; width:96px; height:26px; background:rgba(255,214,90,.6);
+  box-shadow:0 1px 1px rgba(0,0,0,.06);}
+.hero .peek::before{left:18px; transform:rotate(-7deg);}
+.hero .peek::after{right:18px; transform:rotate(6deg);}
+.hero .peek figcaption{font-family:var(--head); font-size:15px!important; color:var(--accent)!important;}
+.peek-row{border:0!important; border-bottom:1px dashed #cbd5ea!important; border-radius:0!important; padding:10px 2px!important; background:none!important;}
+.peek-row:last-of-type{border-bottom:0!important;}
+.peek-row b{font-size:18px!important}
+.peek-idx{background:none!important; padding:0!important; font-size:20px!important;}
+.peek-tag{padding:0 4px; font-size:14px!important; background-image:linear-gradient(transparent 52%, var(--hl) 52%, var(--hl) 92%, transparent 92%);}
+.peek-row.ok{--hl:#c9efbf;} .peek-row.unk,.peek-row.bad{--hl:#f7cfcb;} .peek-row.warn{--hl:#f8deb6;}
+/* 手寫註記＋手畫箭頭 */
+.nb-note{position:absolute; right:-6px; top:-74px; width:auto; white-space:nowrap; font-family:var(--head); font-size:16px; line-height:1.35; color:var(--accent); transform:rotate(-4deg); text-align:right; z-index:2;
+  animation:nbFade .5s .8s both;}
+.nb-note svg{display:inline-block; vertical-align:top; margin:10px 0 0 4px; width:46px; height:30px;}
+.nb-note path{stroke-dasharray:120; stroke-dashoffset:120; animation:nbDraw .6s 1s ease-out forwards;}
+@keyframes nbDraw{to{stroke-dashoffset:0}}
+@keyframes nbFade{from{opacity:0}to{opacity:1}}
+@media (max-width:900px){ .nb-note{display:none} }
+@media (max-width:700px){ .hero::before{display:none} }
+@media (prefers-reduced-motion:reduce){ .hero *,.hero{animation:none!important} .nb-note path{stroke-dashoffset:0} }
+
+/* 首頁「還有這三個管道」比較表（.ways）。白底一張卡，表頭用淡藍，像筆記本裡整理好的對照表 */
+.ways-wrap{background:var(--surface); border-radius:var(--r-card); padding:6px 24px; box-shadow:0 1px 0 var(--line);}
+.ways{width:100%; border-collapse:collapse; font-size:15px; line-height:1.6;}
+.ways thead th{font-size:13px; font-weight:600; color:var(--muted); text-align:left; padding:14px 12px 10px; border-bottom:2px solid var(--ink);}
+.ways tbody th,.ways td{padding:18px 12px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left;}
+.ways tbody tr:last-child th,.ways tbody tr:last-child td{border-bottom:0;}
+.ways tbody th{font-family:var(--head); font-size:19px; font-weight:700; white-space:nowrap;}
+.ways tbody th a{color:var(--ink); text-decoration:none;}
+.ways td{color:var(--ink-2);}
+.ways td:nth-child(2){white-space:nowrap; color:var(--accent); font-weight:600;}
+.ways .num{color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap;}
+.ways .num span{display:block;}
+.ways .go{white-space:nowrap; text-align:right;}
+.ways .go a{font-weight:700; color:var(--accent); text-decoration:none; display:inline-block; padding:10px 0; min-height:44px;}
+.ways th:first-child,.ways td:first-child{padding-left:0;}
+.ways th:last-child,.ways td:last-child{padding-right:0;}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+
+/* 手機：每個管道變成一塊，名稱和「適合誰」在同一行 */
+@media (max-width:720px){
+  .ways-wrap{padding:4px 18px;}
+  .ways thead{display:none;}
+  .ways tbody tr{display:grid; grid-template-columns:1fr auto; column-gap:12px; padding:18px 0; border-bottom:1px solid var(--line);}
+  .ways tbody tr:last-child{border-bottom:0;}
+  .ways tbody th,.ways td{padding:0; border:0;}
+  .ways tbody th{grid-column:1;}
+  .ways td:nth-child(2){grid-column:2; grid-row:1; align-self:center; font-size:13px;}
+  .ways td:nth-child(3){grid-column:1 / -1; margin-top:6px;}
+  .ways .num{grid-column:1; margin-top:6px; font-size:13px; color:var(--muted);}
+  .ways .num span{display:inline;}
+  .ways .num span+span::before{content:"・";}
+  .ways .go{grid-column:2; align-self:end; text-align:right;}
+}
+
+/* 2. 功能卡的分類：一段紙膠帶貼在卡片上（取代膠囊） */
+.feat-tag{align-self:flex-start; border-radius:2px!important; padding:3px 14px!important;
+  background:rgba(255,214,90,.55)!important; color:var(--ink)!important;
+  font-family:var(--head); font-weight:700; letter-spacing:.02em;
+  transform:rotate(-1.5deg); box-shadow:0 1px 0 rgba(0,0,0,.05);
+  -webkit-mask:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent calc(100% - 2px));}
+/* 3. 「怎麼用」的數字：用筆圈起來的手寫數字（取代實心圓） */
+.steps .n{background:none!important; color:var(--accent)!important; width:40px!important; height:40px!important;
+  border:2px solid var(--accent); border-radius:52% 46% 55% 44% / 48% 55% 44% 52%!important;
+  font-size:22px; transform:rotate(-6deg);}
+/* 5. 三個管道比較表：筆記本內頁（左邊紅色邊線、虛線橫格，管道名用螢光筆畫） */
+.ways-wrap{position:relative; padding-left:26px!important;
+  background-image:linear-gradient(90deg,transparent 12px,#efb4b4 12px,#efb4b4 14px,transparent 14px)!important;}
+.ways thead th{font-family:var(--head); font-size:15px; color:var(--ink-2);}
+.ways tbody th,.ways tbody td{border-bottom:1px dashed #c9d3ea!important;}
+.ways tbody tr:last-child th,.ways tbody tr:last-child td{border-bottom:0!important;}
+.ways tbody th a{background-image:linear-gradient(transparent 60%, var(--mark) 60%, var(--mark) 92%, transparent 92%); padding:0 .1em;}
+@media (max-width:720px){ .ways-wrap{padding-left:22px!important;} .ways tbody th,.ways tbody td{border-bottom:0!important;} .ways tbody tr{border-bottom:1px dashed #c9d3ea!important;} .ways tbody tr:last-child{border-bottom:0!important;} }
+
+/* ===== 載入動畫「螢光筆劃過」（2026-12-16 站長從三個方向選了 A；預覽在 heipi-singing/preview-playbook/loaders/placement.html）=====
+   .nb-splash：打開網頁時，0.35 秒內還沒好才出現；pwa.js 在 load 後加 .out 淡出。沒有 JS 也會在 5 秒後自己淡出。
+   .nb-bar：等資料時放在「載入中…」後面的螢光筆進度條。 */
+.nb-splash{position:fixed; inset:0; z-index:9999; display:grid; place-items:center; pointer-events:none; opacity:0;
+  background:var(--bg,#F5F7FB); background-image:repeating-linear-gradient(transparent 0 31px,#dfe5f1 31px 32px);
+  animation:nb-in .2s ease .35s forwards, nb-out .3s ease 5s forwards;}
+.nb-splash.out{animation:nb-out .3s ease forwards; opacity:0;}
+.nb-splash-t{position:relative; z-index:0; padding:0 8px; font:700 clamp(28px,6vw,44px)/1.25 var(--head,serif); color:var(--ink,#1D2742);}
+.nb-splash-t::before{content:""; position:absolute; z-index:-1; left:0; right:0; bottom:.12em; height:.45em; background:var(--mark,#FFE36E);
+  transform-origin:left; transform:scaleX(0); animation:nb-hl 1.6s cubic-bezier(.65,0,.35,1) .35s infinite;}
+.nb-bar{display:block; width:min(220px,70%); height:10px; margin-top:10px; border-radius:5px; background:#eef1f7; position:relative; overflow:hidden;}
+.nb-bar::after{content:""; position:absolute; inset:0; background:var(--mark,#FFE36E); transform-origin:left; animation:nb-hl 1.4s cubic-bezier(.65,0,.35,1) infinite;}
+@keyframes nb-in{to{opacity:1}}
+@keyframes nb-out{from{opacity:1} to{opacity:0; visibility:hidden}}
+@keyframes nb-hl{0%{transform:scaleX(0); opacity:1} 55%{transform:scaleX(1)} 80%{transform:scaleX(1); opacity:1} 100%{transform:scaleX(1); opacity:0}}
+@media (prefers-reduced-motion:reduce){ .nb-splash-t::before{animation:none; transform:none} .nb-bar::after{animation:none; transform:scaleX(.6)} }
